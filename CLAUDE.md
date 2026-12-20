@@ -18,3 +18,6 @@ Java 21 + Maven, CLI, em memória (sem banco, sem Spring). Pacote `br.com.joao.b
 - Peça autorização antes de operações destrutivas (force-push, apagar, reset) ou com custo.
 - Commits pequenos por funcionalidade (`feat:`, `fix:`, `test:`, `docs:`, `ci:`), push direto na `main` (repo pessoal, sem PR).
 - Testes novos acompanham cada comportamento novo; mensagens de erro ao usuário em português.
+
+## Modelos
+- Principal: Sonnet (esforço médio). Leitura/busca simples: subagente `leitor-haiku`. Opus (`arquiteto-opus`) só para arquitetura ou depuração que o Sonnet não resolveu. Não há troca automática do modelo principal; `/model opusplan` é manual.
