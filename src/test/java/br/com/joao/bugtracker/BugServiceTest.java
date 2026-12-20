@@ -53,4 +53,41 @@ class BugServiceTest {
         assertTrue(service.listar().isEmpty());
         assertThrows(IllegalArgumentException.class, () -> service.remover(99));
     }
+
+    @Test
+    void listaApenasBugsPendentes() {
+        Bug a = service.cadastrar("A", "a", Gravidade.ALTA);
+        Bug b = service.cadastrar("B", "b", Gravidade.BAIXA);
+        Bug c = service.cadastrar("C", "c", Gravidade.MEDIA);
+        service.atualizarStatus(a.getId(), Status.RESOLVIDO);
+        service.atualizarStatus(b.getId(), Status.EM_ANDAMENTO);
+        List<Bug> pendentes = service.listarPendentes();
+        assertEquals(List.of(b, c), pendentes);
+    }
+
+    @Test
+    void cadastroInvalidoNaoConsomeId() {
+        assertThrows(IllegalArgumentException.class, () -> service.cadastrar("", "d", Gravidade.ALTA));
+        assertThrows(IllegalArgumentException.class, () -> service.cadastrar("t", "d", null));
+        assertEquals(1, service.cadastrar("ok", "ok", Gravidade.ALTA).getId());
+    }
+
+    @Test
+    void falhaAoBuscarOuAtualizarIdInexistente() {
+        assertThrows(IllegalArgumentException.class, () -> service.buscar(42));
+        assertThrows(IllegalArgumentException.class, () -> service.atualizarStatus(42, Status.RESOLVIDO));
+    }
+
+    @Test
+    void listaRetornadaNaoPermiteModificacao() {
+        service.cadastrar("A", "a", Gravidade.ALTA);
+        assertThrows(UnsupportedOperationException.class, () -> service.listar().clear());
+    }
+
+    @Test
+    void idNaoERecicladoAposRemocao() {
+        Bug a = service.cadastrar("A", "a", Gravidade.ALTA);
+        service.remover(a.getId());
+        assertEquals(2, service.cadastrar("B", "b", Gravidade.ALTA).getId());
+    }
 }
