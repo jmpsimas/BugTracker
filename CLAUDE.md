@@ -21,3 +21,12 @@ Java 21 + Maven, CLI, em memória (sem banco, sem Spring). Pacote `br.com.joao.b
 
 ## Modelos
 - Principal: Sonnet (esforço médio). Leitura/busca simples: subagente `leitor-haiku`. Opus (`arquiteto-opus`) só para arquitetura ou depuração que o Sonnet não resolveu. Não há troca automática do modelo principal; `/model opusplan` é manual.
+
+## Economia de tokens
+- Tarefa simples: resolva direto, sem subagente. Haiku só se delegar reduzir de fato o contexto principal; Opus só para problema realmente complexo.
+- Não releia arquivos já analisados e sem alterações; leia só os trechos relevantes.
+- Evite buscas e chamadas repetidas; agrupe operações independentes na mesma chamada.
+- Não repita explicações, planos ou código já apresentados.
+- Tarefa autorizada: execute sem confirmações intermediárias, respeitando as permissões existentes.
+- Respostas objetivas: alterações, testes e impedimentos.
+- Nunca sacrifique segurança, qualidade ou testes para economizar tokens.
