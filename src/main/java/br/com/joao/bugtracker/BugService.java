@@ -25,6 +25,12 @@ public class BugService {
                 .toList();
     }
 
+    public List<Bug> listarPendentes() {
+        return repositorio.listar().stream()
+                .filter(b -> b.getStatus() != Status.RESOLVIDO)
+                .toList();
+    }
+
     public Bug atualizarStatus(int id, Status status) {
         Bug bug = buscar(id);
         bug.setStatus(status);

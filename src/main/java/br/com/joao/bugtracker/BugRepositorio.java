@@ -9,11 +9,12 @@ public class BugRepositorio {
     private int proximoId = 1;
 
     public int proximoId() {
-        return proximoId++;
+        return proximoId;
     }
 
     public void salvar(Bug bug) {
         bugs.add(bug);
+        proximoId = Math.max(proximoId, bug.getId() + 1);
     }
 
     public List<Bug> listar() {
