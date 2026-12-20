@@ -85,7 +85,7 @@ public class Main {
             return Enum.valueOf(tipo, entrada.toUpperCase());
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException(
-                    tipo.getSimpleName() + " inválido: '" + entrada + "'. Use: " + valores);
+                    tipo.getSimpleName() + (tipo == Gravidade.class ? " inválida" : " inválido") + ": '" + entrada + "'. Use: " + valores);
         }
     }
 

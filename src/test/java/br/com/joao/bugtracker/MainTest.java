@@ -33,15 +33,16 @@ class MainTest {
     @Test
     void gravidadeEIdInvalidosMostramMensagemClara() {
         String saida = rodar("1\nT\nD\nurgente\n5\nabc\n0\n");
-        assertTrue(saida.contains("Gravidade inválido: 'urgente'"));
+        assertTrue(saida.contains("Gravidade inválida: 'urgente'"));
         assertTrue(saida.contains("ID inválido: 'abc'"));
     }
 
     @Test
     void menuListaPendentesIgnorandoResolvidos() {
         String saida = rodar("1\nA\nd\nalta\n1\nB\nd\nbaixa\n4\n1\nresolvido\n6\n0\n");
-        String aposPendentes = saida.substring(saida.lastIndexOf("Opção: "));
-        assertTrue(saida.contains("#2 [BAIXA] [ABERTO] B"));
-        assertFalse(aposPendentes.contains("#1"));
+        String[] blocos = saida.split("=== BugTracker ===");
+        String opcao6 = blocos[blocos.length - 2];
+        assertTrue(opcao6.contains("#2 [BAIXA] [ABERTO] B"));
+        assertFalse(opcao6.contains("#1"));
     }
 }

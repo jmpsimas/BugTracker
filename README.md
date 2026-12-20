@@ -51,7 +51,7 @@ Opção: 6
 Nenhum bug encontrado.
 Opção: 3
 Gravidade (BAIXA/MEDIA/ALTA): urgente
-Erro: Gravidade inválido: 'urgente'. Use: BAIXA/MEDIA/ALTA
+Erro: Gravidade inválida: 'urgente'. Use: BAIXA/MEDIA/ALTA
 ```
 
 ## Testes
