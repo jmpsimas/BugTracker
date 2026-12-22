@@ -16,7 +16,10 @@ Java 21 + Maven, CLI, em memória (sem banco, sem Spring). Pacote `br.com.joao.b
 - Preserve funcionalidades existentes; rode `mvn -q clean test` após mudanças relevantes.
 - Não invente resultados: informe testes, hashes e CI reais.
 - Peça autorização antes de operações destrutivas (force-push, apagar, reset) ou com custo.
-- Commits pequenos por funcionalidade (`feat:`, `fix:`, `test:`, `docs:`, `ci:`), push direto na `main` (repo pessoal, sem PR).
+- Commits pequenos por funcionalidade (`feat:`, `fix:`, `test:`, `docs:`, `ci:`), na `main` (repo pessoal, sem PR).
+- Antes de cada commit, mostre o `git diff` e a mensagem proposta e espere a aprovação do João. Push só depois do commit aprovado.
+- Autoria: código produzido pelo Claude fica em nome do Claude; trabalho conjunto mantém o trailer `Co-Authored-By`. A identidade do João vem só da configuração pessoal dele, nunca deste repositório.
+- Nunca reescreva o histórico: sem `rebase`, `amend` de commit já enviado, `reset` ou force-push. Não crie commits só para aumentar contribuições.
 - Testes novos acompanham cada comportamento novo; mensagens de erro ao usuário em português.
 
 ## Modelos
@@ -27,6 +30,6 @@ Java 21 + Maven, CLI, em memória (sem banco, sem Spring). Pacote `br.com.joao.b
 - Não releia arquivos já analisados e sem alterações; leia só os trechos relevantes.
 - Evite buscas e chamadas repetidas; agrupe operações independentes na mesma chamada.
 - Não repita explicações, planos ou código já apresentados.
-- Tarefa autorizada: execute sem confirmações intermediárias, respeitando as permissões existentes.
+- Tarefa autorizada: execute sem confirmações intermediárias, exceto commit e push, que pedem revisão.
 - Respostas objetivas: alterações, testes e impedimentos.
 - Nunca sacrifique segurança, qualidade ou testes para economizar tokens.
