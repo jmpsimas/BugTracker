@@ -76,3 +76,7 @@ São 18 testes JUnit 5 (`Bug`, `BugService` e o menu `Main`), executados automat
 
 - **1.1:** opção de pendentes, correção do consumo de IDs, tratamento de entradas inválidas, 18 testes e CI.
 - **1.0:** cadastro, listagem, filtro, status e remoção.
+
+## Uso de inteligência artificial
+
+O BugTracker é um projeto de portfólio desenvolvido com Claude Code (Anthropic), sob minha direção e aprovação. A inteligência artificial foi utilizada na implementação do código, dos testes automatizados e da documentação. O histórico de commits preserva a autoria das contribuições.
